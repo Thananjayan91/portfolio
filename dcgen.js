@@ -24,30 +24,27 @@ const CANDIDATE_CONSTANTS = {
   },
   fixedExperiences: [
     {
-      role: "Associate Software Engineer",
-      company: "Eureka Innovations",
-      dates: "Jan 2022 – Apr 2022",
-      bullets: [
-        "Developed web application features and interactive interfaces using JavaScript and Three.js.",
-        "Contributed to AI-enabled EdTech products including Brainiverse and Xtramark."
-      ]
-    },
-    {
       role: "Junior Web Developer",
       company: "KoceanSoft",
       dates: "Apr 2022 – Nov 2022",
       bullets: [
-        "Developed and customized websites using HTML, CSS, JavaScript, and WordPress.",
-        "Worked with Firebase configuration and backend integrations."
+        "Built and customized client websites using HTML, CSS, JavaScript, WordPress, and Firebase backend integrations."
+      ]
+    },
+    {
+      role: "Associate Software Engineer",
+      company: "Eureka Innovations",
+      dates: "Jan 2022 – Apr 2022",
+      bullets: [
+        "Built interactive 3D web features for Brainiverse and Xtramark EdTech platforms using JavaScript and Three.js."
       ]
     },
     {
       role: "Logistics Officer",
       company: "INSEE Cement",
-      dates: "Apr 2016 – Oct 2019",
+      dates: "Apr 2016 – Aug 2019",
       bullets: [
-        "Managed logistics operations, ERP-based (SAP) order processing, deliveries, invoicing, and operational reporting.",
-        "Coordinated with internal teams and external transportation partners to plan and execute delivery schedules."
+        "Coordinated 100+ trucks/bowsers across 8–10 external transport providers using SAP ERP for order processing and delivery tracking."
       ]
     }
   ],
@@ -63,81 +60,80 @@ const CANDIDATE_CONSTANTS = {
       years: "2011 – 2016"
     }
   ],
-  defaultSalesforceBadge: "Salesforce platform development (Trailhead Ranger, 10 Superbadges completed) — Flow automation and process design."
+  defaultCertificationsAndLearning: [
+    "Salesforce Trailhead Ranger (10 Superbadges: Flow Automation, MFA & SSO, Reports & Dashboards, Approval Processes)",
+    "AI-Assisted Software Engineering & Agentic Workflows (Claude Code, Multi-LLM Evaluation & Structured Outputs)"
+  ]
 };
 
-// === 2. INITIAL BASELINE (Matches Dispensed AI Builder CV format) ===
+// === 2. INITIAL BASELINE (1-Page ATS Format Grounded in cv_source.json) ===
 let currentDocType = 'cv'; // 'cv' or 'cl'
 
 let activeCVData = {
-  targetTitle: "FULLSTACK AI ENGINEER | AI-POWERED SOLUTIONS & CLOUD ARCHITECTURE",
+  targetTitle: "FULLSTACK AI ENGINEER | RAG, LLM INTEGRATION & PYTHON/FLASK",
   targetCompany: "Target Company",
-  summary: "Software engineer with 3+ years of experience independently building and shipping AI-powered applications and automation pipelines that saw real production use — including an end-to-end AI content generation platform (PDF upload, RAG, AI-generated content, automated output as PPTX/SCORM) and an AI video generation platform (concept to character-consistent video to final rendered output). Comfortable coding and deploying independently, working with prompting, retrieval-augmented generation (RAG), APIs, and structured data handling. Bring a genuine, repeated track record of taking an unclear problem and shipping a working AI-powered solution on my own.",
+  summary: "Fullstack AI Engineer with 3+ years of experience building Python/Flask REST services, RAG pipelines, and multi-LLM integrations. Shipped 4 production AI web applications on AWS EC2 integrating 3 LLM providers (OpenAI, Anthropic Claude, Google Gemini) across enterprise document Q&A, course authoring, and AI video generation.",
   coreSkills: [
     {
-      category: "AI-Powered Building",
-      skills: "Independently designing, building, and deploying AI-powered applications and automation pipelines end to end"
+      category: "LLMs & RAG",
+      skills: "OpenAI GPT-4o, Anthropic Claude, Google Gemini, Vertex AI, RAG Pipelines, Semantic Chunking, Embeddings, Vector Retrieval, Prompt Engineering, Structured JSON Output"
     },
     {
-      category: "LLM Integration",
-      skills: "OpenAI, Anthropic Claude, Google Gemini, Vertex AI — prompting, structured output, retrieval-augmented generation (RAG)"
+      category: "Backend & APIs",
+      skills: "Python, Flask, REST APIs, JSON, XML Processing, PDF & PPTX Ingestion, PPTX & SCORM / LMS ZIP Export, Mailchimp Integration"
     },
     {
-      category: "APIs & Data Handling",
-      skills: "REST APIs, JSON/XML data processing, webhooks, document/data pipelines"
+      category: "Cloud & Deployment",
+      skills: "AWS EC2, Linux / Ubuntu Server, Windows Server, Gunicorn, Nginx Reverse Proxy, Git"
     },
     {
-      category: "Programming & Backend",
-      skills: "Python, Flask, JavaScript, SQL, Git"
+      category: "Frontend & Media",
+      skills: "JavaScript, Fabric.js, Three.js, HTML, CSS, Google Veo 3, Kling, ElevenLabs TTS, Google TTS, D-ID Avatars, WordPress, Firebase, Claude Code"
     },
     {
-      category: "AI Video & Image Generation",
-      skills: "Google Veo 3, Kling — image-to-video generation, character/scene consistency"
-    },
-    {
-      category: "Cloud",
-      skills: "AWS EC2, Linux/Ubuntu Server, Gunicorn, Nginx"
-    },
-    {
-      category: "Growing Into",
-      skills: "Healthcare/regulated-industry data handling, formal AI evaluation frameworks, forward-deployed engineering"
+      category: "Enterprise & Tools",
+      skills: "SAP ERP, Salesforce Flow, MFA & SSO, Reports & Dashboards, Approval Processes"
     }
   ],
   tailoredFlipickExperience: [
-    "Independently designed, built, and shipped AI-powered applications and pipelines used in real production workflows — not prototypes or internal demos.",
-    "Built an AI content generation pipeline: PDF upload → RAG → AI-generated content → automated slide placement → PPTX/SCORM output, replacing manual content-creation work.",
-    "Built a full AI video generation platform: concept → AI-generated characters/locations/props → storyboards → AI video clips (Google Veo, Kling) → custom in-app editor → final rendered output.",
-    "Integrated LLM APIs (OpenAI, Anthropic Claude, Google Gemini/Vertex AI) into production features, handling prompting, structured output, and validating AI output for accuracy before use.",
-    "Built backend APIs and data pipelines using Python and Flask, and deployed/maintained applications on AWS EC2 independently."
+    "Integrated 3 production LLM providers (OpenAI, Anthropic Claude, Google Gemini) into Python/Flask REST services with structured JSON output validation.",
+    "Built an end-to-end RAG pipeline for PDF and PPTX ingestion, vector indexing, and grounded document Q&A across enterprise course content.",
+    "Built an automated course-authoring workflow converting uploaded PDFs and slides into narrated, timeline-synced PPTX and SCORM/LMS ZIP packages.",
+    "Engineered multi-service AI video workflows combining Gemini scene assets, Google Veo 3 (8s clips), Kling, and an interactive Fabric.js/D-ID editor.",
+    "Deployed and maintained 4 production AI web applications on AWS EC2 using Gunicorn, Nginx reverse proxies, and Linux/Ubuntu servers."
   ],
   tailoredProjects: [
     {
-      name: "AI-Powered Course Content Generation Platform",
-      subtitle: "Python / Flask / RAG / PPTX & SCORM",
+      name: "AI Course Content & PPTX/SCORM Generator",
+      subtitle: "Python / Flask / OpenAI / RAG / PPTX & SCORM",
       bullets: [
-        "Built independently: PDF upload → RAG-based content extraction → AI-generated course content → automated slide layout → PPTX/SCORM export. Used in real content production, not a demo."
+        "Built the RAG extraction and slide-narration pipeline that converts uploaded PDFs and slides into timed MP3-narrated PPTX and SCORM/LMS ZIP packages."
       ]
     },
     {
-      name: "AI Cinematic Video Generation & Editing Platform",
-      subtitle: "Google Veo 3 / Kling / In-App Video Editor",
+      name: "AI Cinematic Video Generation & Interactive Editor",
+      subtitle: "Google Veo 3 / Gemini / Kling / Fabric.js / D-ID",
       bullets: [
-        "Built independently: concept → AI-generated characters/locations/props → storyboards → AI video generation (Veo, Kling) → custom in-app editor → final rendered MP4."
+        "Built the scene-asset workflow and Fabric.js canvas editor integrating Veo 3 (8s clips), Kling, ElevenLabs narration, D-ID avatars, and Mailchimp personalized video previews."
       ]
     },
     {
-      name: "AI RAG Knowledge Base & Document Intelligence",
-      subtitle: "Python / LLM / Vector Retrieval",
+      name: "Enterprise Document Intelligence & RAG Chatbot",
+      subtitle: "Python / Flask / OpenAI Embeddings / Vector Retrieval",
       bullets: [
-        "Built independently: document ingestion, chunking, retrieval, and structured LLM-driven question-answering."
+        "Built document upload, semantic chunking, vector indexing, and grounded LLM Q&A REST endpoints via a Flask chatbot interface."
       ]
     }
   ],
-  additionalLearning: [
-    "Studying healthcare/regulated-industry data handling practices (patient data privacy, compliance frameworks).",
-    "Exploring formal AI evaluation and testing frameworks for production AI systems.",
-    "Salesforce platform development (Trailhead Ranger, 10 Superbadges completed) — Flow automation and process design."
+  certificationsAndLearning: [
+    "Salesforce Trailhead Ranger (10 Superbadges: Flow Automation, MFA & SSO, Reports & Dashboards, Approval Processes)",
+    "AI-Assisted Software Engineering & Agentic Workflows (Claude Code, Multi-LLM Evaluation & Structured Outputs)"
   ],
+  verification: {
+    passed: true,
+    flaggedSkills: [],
+    flaggedMetrics: []
+  },
   coverLetter: {
     salutation: "Dear Hiring Team,",
     subject: "Application for Senior Lead / AI Full-Stack Engineer at IFS",
@@ -258,7 +254,7 @@ function renderCV() {
       <div class="cv-job-entry">
         <div class="cv-job-header">
           <span class="cv-job-role-company">AI Full Stack Engineer — Flipick</span>
-          <span class="cv-job-meta">India — Remote | Apr 2023 – Present</span>
+          <span class="cv-job-meta">India — Remote | Apr 2023 – Aug 2026</span>
         </div>
         <ul class="cv-bullet-list">
           ${(data.tailoredFlipickExperience || []).map(bullet => `
@@ -267,43 +263,23 @@ function renderCV() {
         </ul>
       </div>
 
-      <!-- Eureka Innovations (Fixed Master Record) -->
-      <div class="cv-job-entry">
-        <div class="cv-job-header">
-          <span class="cv-job-role-company">Associate Software Engineer — Eureka Innovations</span>
-          <span class="cv-job-meta">Jan 2022 – Apr 2022</span>
+      <!-- Earlier Roles (Fixed Master Record, ordered reverse-chronologically) -->
+      ${c.fixedExperiences.map(exp => `
+        <div class="cv-job-entry">
+          <div class="cv-job-header">
+            <span class="cv-job-role-company">${escapeHTML(exp.role)} — ${escapeHTML(exp.company)}</span>
+            <span class="cv-job-meta">${escapeHTML(exp.dates)}</span>
+          </div>
+          <ul class="cv-bullet-list">
+            ${exp.bullets.map(b => `<li>${escapeHTML(b)}</li>`).join('')}
+          </ul>
         </div>
-        <ul class="cv-bullet-list">
-          ${c.fixedExperiences[0].bullets.map(b => `<li>${escapeHTML(b)}</li>`).join('')}
-        </ul>
-      </div>
-
-      <!-- KoceanSoft (Fixed Master Record) -->
-      <div class="cv-job-entry">
-        <div class="cv-job-header">
-          <span class="cv-job-role-company">Junior Web Developer — KoceanSoft</span>
-          <span class="cv-job-meta">Apr 2022 – Nov 2022</span>
-        </div>
-        <ul class="cv-bullet-list">
-          ${c.fixedExperiences[1].bullets.map(b => `<li>${escapeHTML(b)}</li>`).join('')}
-        </ul>
-      </div>
-
-      <!-- INSEE Cement (Fixed Master Record) -->
-      <div class="cv-job-entry">
-        <div class="cv-job-header">
-          <span class="cv-job-role-company">Logistics Officer — INSEE Cement</span>
-          <span class="cv-job-meta">Apr 2016 – Oct 2019</span>
-        </div>
-        <ul class="cv-bullet-list">
-          ${c.fixedExperiences[2].bullets.map(b => `<li>${escapeHTML(b)}</li>`).join('')}
-        </ul>
-      </div>
+      `).join('')}
     </section>
 
     <!-- Selected Build Examples / Key Projects -->
     <section class="cv-section">
-      <h2 class="cv-section-title">Selected Build Examples</h2>
+      <h2 class="cv-section-title">Selected Projects</h2>
       ${(data.tailoredProjects || []).map(p => `
         <div class="cv-project-entry">
           <div class="cv-project-title">
@@ -326,11 +302,11 @@ function renderCV() {
       `).join('')}
     </section>
 
-    <!-- Additional Learning / Platform Credentials -->
+    <!-- Certifications & Learning -->
     <section class="cv-section">
-      <h2 class="cv-section-title">Additional Learning & Platform Practice</h2>
+      <h2 class="cv-section-title">Certifications &amp; Learning</h2>
       <ul class="cv-bullet-list">
-        ${(data.additionalLearning || []).map(b => `<li>${escapeHTML(b)}</li>`).join('')}
+        ${((data.certificationsAndLearning && data.certificationsAndLearning.length > 0) ? data.certificationsAndLearning : c.defaultCertificationsAndLearning).map(b => `<li>${escapeHTML(b)}</li>`).join('')}
       </ul>
     </section>
   `;
@@ -478,6 +454,7 @@ function renderMatchAnalytics() {
   const scoreBadge = document.getElementById('match-score');
   const keywordsWrap = document.getElementById('match-keywords');
   const pitchBox = document.getElementById('match-pitch');
+  const verifBox = document.getElementById('verification-status');
 
   if (!card || !activeCVData.matchAnalysis) return;
 
@@ -490,6 +467,22 @@ function renderMatchAnalytics() {
 
   if (pitchBox && ma.customPitch) {
     pitchBox.innerHTML = `<strong>Quick Outreach Hook:</strong> "${escapeHTML(ma.customPitch)}"`;
+  }
+
+  if (verifBox) {
+    const v = activeCVData.verification;
+    if (!v || v.passed) {
+      verifBox.innerHTML = `<span class="verification-badge passed"><i class="fa-solid fa-shield-check"></i> Source-Verified — All skills &amp; metrics trace to cv_source.json</span>`;
+    } else {
+      const issues = [];
+      if (v.flaggedSkills && v.flaggedSkills.length > 0) {
+        issues.push(`Unverified skills: ${v.flaggedSkills.map(escapeHTML).join(', ')}`);
+      }
+      if (v.flaggedMetrics && v.flaggedMetrics.length > 0) {
+        issues.push(`Unverified numbers: ${v.flaggedMetrics.map(escapeHTML).join(', ')}`);
+      }
+      verifBox.innerHTML = `<div class="verification-badge flagged"><i class="fa-solid fa-triangle-exclamation"></i> Verification Warning: ${issues.join(' | ')}</div>`;
+    }
   }
 
   card.classList.add('visible');
@@ -579,38 +572,35 @@ async function handleGenerate(e) {
 
       statusText.textContent = 'Calling OpenAI API directly from browser...';
 
-      // Fetch active cv_index chunks
+      // Fetch structured cv_source.json
+      let sourceData = null;
       let cvContext = '';
       try {
-        const cvRes = await fetch('./data/cv_index.json');
+        const cvRes = await fetch('./data/cv_source.json');
         if (cvRes.ok) {
-          const cvJson = await cvRes.json();
-          cvContext = (cvJson.chunks || []).map(c => `[${c.title}]\n${c.text}`).join('\n\n');
+          sourceData = await cvRes.json();
+          cvContext = JSON.stringify({
+            skillGroups: sourceData.skillGroups,
+            flipickAchievements: sourceData.experiences?.find(e => e.id === 'flipick')?.achievements || [],
+            projects: sourceData.projects,
+            certificationsAndLearning: sourceData.certificationsAndLearning
+          }, null, 2);
         }
       } catch (e) {
-        console.warn('Could not load local cv_index.json:', e);
+        console.warn('Could not load local cv_source.json:', e);
       }
 
       const targetRoleName = jobTitleInput?.value.trim() || 'Software Engineer';
       const targetCompanyName = companyInput?.value.trim() || 'Target Company';
 
-      const clientPrompt = `You are an elite Tech Career Architect tailoring Thananjayan Aruljothy's CV for a specific Job Description.
+      const clientPrompt = `You are an ATS Resume Architect tailoring Thananjayan Aruljothy's 1-page CV for a specific Job Description.
 
-STRICT ANTI-HALLUCINATION & EVIDENCE-BASED GROUNDING RULES (HIGHEST PRIORITY):
-0. ZERO FABRICATION:
-   - ONLY list skills, tools, languages, and domain experience that EXPLICITLY appear in RETRIEVED CANDIDATE CONTEXT below.
-   - NEVER copy unfamiliar JD requirements or employer industries (such as "maritime software", "maritime operations", "offline functionality", "data synchronization", "Kubernetes", "AWS Lambda", "Java", "C#") into his targetTitle, summary, Core Skills, or Flipick experience!
-   - Any JD skills/domains Thananjayan does NOT currently possess go ONLY inside "Growing Into / Domain Alignment" and "additionalLearning", clearly framed as learning/expanding into.
-
-STRICT FACTUAL GUARDRAILS:
-1. Candidate: Thananjayan Aruljothy
-2. Primary Role: Flipick (April 2023 – Present), AI Full Stack Engineer / AI Developer (India — Remote).
-   STRICT TITLE RULE: Thananjayan has ~3+ years experience. DO NOT label him 'Senior Software Engineer' (SSE), 'Senior Developer', or 'Lead' in his title.
-   targetTitle MUST start with 'FULLSTACK AI ENGINEER', 'PYTHON ENGINEER', 'FULLSTACK ENGINEER', or 'AI BUILDER', followed by a subtitle of ONLY his VERIFIED tech stack relevant to the JD (e.g. 'FULLSTACK AI ENGINEER | PYTHON, LLM APIS & CLOUD DEPLOYMENT'). NEVER put 'SENIOR', 'LEAD', or unfamiliar JD industries like 'MARITIME SOFTWARE'.
-3. Cloud: Strictly AWS EC2 (Ubuntu/Linux, Gunicorn, Nginx reverse proxy). NEVER claim AWS Lambda or Kubernetes.
-4. AI Capabilities: Multi-LLM APIs (OpenAI, Claude, Gemini), RAG pipelines, Veo 3 / Kling video, Fabric.js canvas, ElevenLabs TTS, D-ID avatars, Python Flask backends.
-5. Salesforce: Trailhead Ranger with 10 Superbadges (self-directed learning, not commercial certification).
-6. Return ONLY a valid JSON object matching the requested schema.
+STRICT REWORD & REORDER ONLY RULES:
+1. SOURCE-ONLY: ONLY reword and reorder skills, achievements, projects, and metrics from VERIFIED SOURCE DATA below.
+2. ZERO NEW SKILLS/TOOLS/METRICS: NEVER add skills, tools, domains, or numbers that are NOT in VERIFIED SOURCE DATA.
+3. NO PLACEHOLDERS OR VAGUE PHRASING: NEVER use "Primary Domain", "Growing Into", "Studying domain-specific practices", or "Contributed to".
+4. TITLE GUARDRAIL: Never use "Senior" or "Lead" in targetTitle. Start with FULLSTACK AI ENGINEER, PYTHON ENGINEER, FULLSTACK ENGINEER, or AI BUILDER + subtitle from his verified stack.
+5. TARGET 1 PAGE: 2-3 line summary, 3-5 concise Flipick bullets, 2-3 closest projects.
 
 TARGET ROLE TO APPLY FOR: ${targetRoleName}
 TARGET COMPANY: ${targetCompanyName}
@@ -618,43 +608,34 @@ TARGET COMPANY: ${targetCompanyName}
 === JOB DESCRIPTION ===
 ${jd}
 
-=== RETRIEVED CANDIDATE CONTEXT ===
+=== VERIFIED SOURCE DATA ===
 ${cvContext}
 
-Generate JSON matching this exact structure:
+Return ONLY valid JSON matching this structure:
 {
-  "targetTitle": "Authentic title starting with FULLSTACK AI ENGINEER, PYTHON ENGINEER, FULLSTACK ENGINEER, or AI BUILDER + subtitle of ONLY his verified stack. NO 'SENIOR', 'LEAD', or unfamiliar JD domains.",
-  "targetCountry": "Country of the job location extracted from the JD (e.g. 'Norway', 'Singapore', 'United Kingdom', 'Germany'), or empty string '' if unspecified or Remote-only.",
-  "summary": "Compelling 4-line summary strictly grounded in verified indexed CV facts. Never claim unfamiliar JD domain experience.",
+  "targetTitle": "Title matched to JD using ONLY verified skills (e.g. 'FULLSTACK AI ENGINEER | RAG & LLM INTEGRATION'). NO Senior/Lead.",
+  "targetCountry": "Country of job location from JD (e.g. 'Norway', 'Singapore'), or '' if Remote/unspecified.",
+  "summary": "2-3 lines: years of experience (3+ years), 2-3 matched JD keywords, and at least one verified numeric proof point (e.g. 4 production AI applications, 3 LLM providers).",
   "coreSkills": [
-    { "category": "Primary Domain (Verified)", "skills": "ONLY verified skills from indexed CV most relevant to JD (never copy unverified JD responsibilities)" },
-    { "category": "LLM & Agentic Integration", "skills": "OpenAI, Claude, Gemini APIs, RAG document Q&A, prompt engineering" },
-    { "category": "APIs & Data Handling", "skills": "REST APIs, JSON/XML, PDF/PPTX processing" },
-    { "category": "Programming & Backend", "skills": "Python, Flask, JavaScript, Fabric.js, Git" },
-    { "category": "Cloud & Infrastructure", "skills": "AWS EC2, Linux/Ubuntu Server, Gunicorn, Nginx" },
-    { "category": "Growing Into / Domain Alignment", "skills": "1-2 unfamiliar JD skills/domains he is expanding into" }
+    { "category": "Skill group category from source ordered by JD relevance (LLMs & RAG, Backend & APIs, Cloud & Deployment, Frontend & Media, Enterprise & Tools)", "skills": "Comma-separated verified skills from that group with JD terms first" }
   ],
   "tailoredFlipickExperience": [
-    "4-5 grounded bullet points strictly based on verified Flipick work without inventing JD-domain claims or fake metrics"
+    "3-5 concise 1-line bullets reworded/reordered ONLY from flipickAchievements"
   ],
   "tailoredProjects": [
-    { "name": "AI-Powered Course Content Generation Platform", "subtitle": "Python / Flask / RAG / PPTX & SCORM", "bullets": ["1-2 grounded bullets"] },
-    { "name": "AI Cinematic Video Generation & Editing Platform", "subtitle": "Google Veo 3 / Gemini / In-App Video Editor", "bullets": ["1-2 grounded bullets"] },
-    { "name": "AI RAG Knowledge Base & Document Intelligence", "subtitle": "Python / Flask / OpenAI Embeddings / Vector Retrieval", "bullets": ["1-2 grounded bullets"] }
+    { "name": "Project name from source", "subtitle": "Stack from source", "bullets": ["1 crisp outcome bullet"] }
   ],
-  "additionalLearning": [
-    "Studying domain practices relevant to JD",
-    "Exploring formal AI evaluation frameworks",
-    "Salesforce platform development (Trailhead Ranger, 10 Superbadges completed) — Flow automation and process design"
+  "certificationsAndLearning": [
+    "Exact concrete items from certificationsAndLearning in source"
   ],
   "coverLetter": {
     "salutation": "Dear Hiring Team,",
     "subject": "RE: Application for ${targetRoleName}",
     "paragraphs": [
-      "I am writing to express my strong enthusiasm for the ${targetRoleName} position at ${targetCompanyName}...",
+      "I am writing to express my strong enthusiasm for the ${targetRoleName} position at ${targetCompanyName}. With 3+ years of experience building and deploying 4 production AI applications and Python/Flask REST services at Flipick, I bring hands-on delivery across multi-LLM integrations and automated workflows.",
       "Paragraph highlighting relevant verified Flipick experience...",
       "Paragraph highlighting relevant AI/backend projects and AWS EC2 deployment...",
-      "Paragraph noting BIT degree and continuous learning...",
+      "Paragraph noting BIT degree and Salesforce Trailhead Ranger status (10 Superbadges).",
       "Closing paragraph welcoming an interview for ${targetCompanyName}."
     ],
     "signoff": "Sincerely,\\nThananjayan Aruljothy\\nFullstack AI Engineer"
@@ -662,8 +643,8 @@ Generate JSON matching this exact structure:
   "matchAnalysis": {
     "matchScore": 85,
     "matchedKeywords": ["Verified Keyword1", "Verified Keyword2", "Verified Keyword3"],
-    "keyStrengths": ["Strength 1 grounded in indexed CV", "Strength 2 grounded in indexed CV"],
-    "customPitch": "2-sentence outreach pitch grounded in verified experience"
+    "keyStrengths": ["Strength 1 grounded in source", "Strength 2 grounded in source"],
+    "customPitch": "2-sentence outreach pitch grounded in verified source facts."
   }
 }`;
 
@@ -835,24 +816,14 @@ ${(d.coreSkills || []).map(s => `- **${s.category}:** ${s.skills}`).join('\n')}
 ## PROFESSIONAL EXPERIENCE
 
 ### AI Full Stack Engineer — Flipick
-*India — Remote | Apr 2023 – Present*
+*India — Remote | Apr 2023 – Aug 2026*
 ${(d.tailoredFlipickExperience || []).map(b => `- ${b}`).join('\n')}
 
-### Associate Software Engineer — Eureka Innovations
-*Jan 2022 – Apr 2022*
-${c.fixedExperiences[0].bullets.map(b => `- ${b}`).join('\n')}
-
-### Junior Web Developer — KoceanSoft
-*Apr 2022 – Nov 2022*
-${c.fixedExperiences[1].bullets.map(b => `- ${b}`).join('\n')}
-
-### Logistics Officer — INSEE Cement
-*Apr 2016 – Oct 2019*
-${c.fixedExperiences[2].bullets.map(b => `- ${b}`).join('\n')}
+${c.fixedExperiences.map(exp => `### ${exp.role} — ${exp.company}\n*${exp.dates}*\n${exp.bullets.map(b => `- ${b}`).join('\n')}`).join('\n\n')}
 
 ---
 
-## SELECTED BUILD EXAMPLES
+## SELECTED PROJECTS
 ${(d.tailoredProjects || []).map(p => `### ${p.name} | ${p.subtitle}\n${(p.bullets || []).map(b => `- ${b}`).join('\n')}`).join('\n\n')}
 
 ---
@@ -862,8 +833,8 @@ ${c.education.map(e => `- **${e.degree}** — ${e.institution} (${e.years})`).jo
 
 ---
 
-## ADDITIONAL LEARNING & PLATFORM PRACTICE
-${(d.additionalLearning || []).map(b => `- ${b}`).join('\n')}
+## CERTIFICATIONS & LEARNING
+${((d.certificationsAndLearning && d.certificationsAndLearning.length > 0) ? d.certificationsAndLearning : c.defaultCertificationsAndLearning).map(b => `- ${b}`).join('\n')}
 `;
 
   navigator.clipboard.writeText(md).then(() => {

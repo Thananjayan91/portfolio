@@ -632,12 +632,12 @@ body {
   min-height: 297mm;
   background: #ffffff;
   color: #111827;
-  padding: 12mm 15mm 12mm 15mm;
+  padding: 9mm 13mm 9mm 13mm;
   box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4);
   border-radius: 2px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.42;
-  font-size: 9.5pt;
+  line-height: 1.32;
+  font-size: 8.8pt;
   position: relative;
   transition: transform 0.2s ease;
   overflow-wrap: break-word;
@@ -660,29 +660,29 @@ body {
 /* CV Header */
 .cv-name {
   font-family: inherit;
-  font-size: 19pt;
+  font-size: 17.5pt;
   font-weight: 800;
   letter-spacing: 0.02em;
   color: #0f172a;
   text-transform: uppercase;
-  line-height: 1.15;
-  margin-bottom: 3pt;
+  line-height: 1.12;
+  margin-bottom: 2pt;
 }
 
 .cv-target-title {
-  font-size: 9.8pt;
+  font-size: 9.2pt;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: #1e293b;
   text-transform: uppercase;
-  margin-bottom: 5pt;
+  margin-bottom: 3.5pt;
 }
 
 .cv-contact-line {
-  font-size: 8pt;
+  font-size: 7.8pt;
   color: #334155;
-  line-height: 1.4;
-  margin-bottom: 11pt;
+  line-height: 1.32;
+  margin-bottom: 7pt;
   word-break: break-word;
 }
 
@@ -693,35 +693,35 @@ body {
 
 /* CV Sections */
 .cv-section {
-  margin-bottom: 10pt;
+  margin-bottom: 6.5pt;
   page-break-inside: avoid;
   break-inside: avoid;
 }
 
 .cv-section-title {
-  font-size: 9.5pt;
+  font-size: 9pt;
   font-weight: 800;
   letter-spacing: 0.05em;
   color: #0f172a;
   text-transform: uppercase;
-  border-bottom: 1.2pt solid #0f172a;
-  padding-bottom: 2pt;
-  margin-bottom: 5.5pt;
+  border-bottom: 1pt solid #0f172a;
+  padding-bottom: 1.5pt;
+  margin-bottom: 3.5pt;
 }
 
 .cv-summary-text {
-  font-size: 9pt;
+  font-size: 8.5pt;
   color: #1e293b;
-  line-height: 1.45;
+  line-height: 1.34;
   text-align: left;
   padding-right: 6pt;
 }
 
 /* Core Skills Table / Lines */
 .cv-skill-line {
-  font-size: 8.8pt;
-  line-height: 1.4;
-  margin-bottom: 3.5pt;
+  font-size: 8.4pt;
+  line-height: 1.3;
+  margin-bottom: 2pt;
   padding-right: 6pt;
   color: #1e293b;
 }
@@ -733,7 +733,7 @@ body {
 
 /* Experience & Job Entries */
 .cv-job-entry {
-  margin-bottom: 8pt;
+  margin-bottom: 5pt;
   page-break-inside: avoid;
   break-inside: avoid;
 }
@@ -742,8 +742,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 9pt;
-  margin-bottom: 2.5pt;
+  font-size: 8.6pt;
+  margin-bottom: 1.5pt;
   padding-right: 4pt;
 }
 
@@ -753,7 +753,7 @@ body {
 }
 
 .cv-job-meta {
-  font-size: 8.5pt;
+  font-size: 8pt;
   color: #475569;
   font-style: italic;
   text-align: right;
@@ -763,21 +763,21 @@ body {
 
 .cv-bullet-list {
   list-style-type: disc;
-  margin-left: 15pt;
+  margin-left: 13pt;
   margin-right: 4pt;
-  margin-bottom: 4pt;
+  margin-bottom: 2.5pt;
 }
 
 .cv-bullet-list li {
-  font-size: 8.8pt;
+  font-size: 8.4pt;
   color: #1e293b;
-  line-height: 1.4;
-  margin-bottom: 2.5pt;
+  line-height: 1.3;
+  margin-bottom: 1.5pt;
 }
 
 /* Build Examples / Projects */
 .cv-project-entry {
-  margin-bottom: 6pt;
+  margin-bottom: 4pt;
   page-break-inside: avoid;
   break-inside: avoid;
 }
@@ -822,7 +822,36 @@ body {
    =================================================================== */
 @page {
   size: A4 portrait;
-  margin: 12mm 14mm 12mm 14mm;
+  margin: 9mm 12mm 9mm 12mm;
+}
+
+/* Source-Traceability Verification Box */
+.verification-box {
+  margin-top: 0.75rem;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.verification-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.verification-badge.passed {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.verification-badge.flagged {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+  display: block;
 }
 
 @media print {
