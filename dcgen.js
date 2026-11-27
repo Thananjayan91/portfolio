@@ -201,6 +201,31 @@ Responsibilities:
 Requirements:
 - Deep understanding of embeddings, cosine similarity, vector retrieval, and prompt optimization.
 - Python backend expertise and ability to ship end-to-end solutions.`
+  },
+  logisticsOps: {
+    title: "Logistics & Operations Specialist",
+    company: "Global Supply Chain Co.",
+    jd: `We are seeking a Logistics & Operations Specialist to coordinate fleet transport, dispatch tracking, and SAP ERP order processing.
+Responsibilities:
+- Coordinate daily truck/bowser dispatch and vehicle allocation across external transport providers.
+- Process customer orders, deliveries, and operational tracking in SAP ERP.
+- Collaborate with loading, safety, and sales teams to resolve delivery bottlenecks.
+- Supervise shift operations and streamline reporting workflows.
+Requirements:
+- Bachelor's degree in Transport & Logistics Management or related field.
+- 3+ years of hands-on fleet/transport coordination and SAP ERP operations experience.`
+  },
+  salesforceBuilder: {
+    title: "Junior Salesforce Administrator / Flow Automation",
+    company: "Cloud CRM Solutions",
+    jd: `Looking for a Salesforce Platform Builder / Junior Admin to configure automated workflows, reports, and REST API integrations.
+Responsibilities:
+- Build business-process automations using Salesforce Flow, approval processes, and automated email workflows.
+- Manage Salesforce objects, record updates, MFA/SSO security settings, and custom Reports & Dashboards.
+- Support third-party REST API / JSON integrations and Mailchimp/marketing automation.
+Requirements:
+- Salesforce Trailhead Ranger / Superbadges in Flow, Security (MFA/SSO), and Reports & Dashboards.
+- Background in REST APIs, JSON, and web application workflows (Apex/LWC familiarity a plus).`
   }
 };
 
@@ -263,18 +288,22 @@ function renderCV() {
         </ul>
       </div>
 
-      <!-- Earlier Roles (Fixed Master Record, ordered reverse-chronologically) -->
-      ${c.fixedExperiences.map(exp => `
+      <!-- Earlier Roles (INSEE expands dynamically for Logistics JDs) -->
+      ${c.fixedExperiences.map(exp => {
+        const bullets = (exp.company === 'INSEE Cement' && Array.isArray(data.tailoredInseeExperience) && data.tailoredInseeExperience.length > 0)
+          ? data.tailoredInseeExperience
+          : exp.bullets;
+        return `
         <div class="cv-job-entry">
           <div class="cv-job-header">
             <span class="cv-job-role-company">${escapeHTML(exp.role)} — ${escapeHTML(exp.company)}</span>
             <span class="cv-job-meta">${escapeHTML(exp.dates)}</span>
           </div>
           <ul class="cv-bullet-list">
-            ${exp.bullets.map(b => `<li>${escapeHTML(b)}</li>`).join('')}
+            ${bullets.map(b => `<li>${escapeHTML(b)}</li>`).join('')}
           </ul>
-        </div>
-      `).join('')}
+        </div>`;
+      }).join('')}
     </section>
 
     <!-- Selected Build Examples / Key Projects -->
@@ -471,8 +500,17 @@ function renderMatchAnalytics() {
 
   if (verifBox) {
     const v = activeCVData.verification;
+    const trackLabels = {
+      ai_engineering: 'Track: AI Engineering',
+      logistics_management: 'Track: Logistics & SAP Operations',
+      salesforce: 'Track: Salesforce (Trailhead Ranger)'
+    };
+    const trackBadge = activeCVData.domainTrack && trackLabels[activeCVData.domainTrack]
+      ? `<div style="margin-bottom: 0.4rem; font-size: 0.72rem; color: var(--primary-cyan); font-weight: 600;">${trackLabels[activeCVData.domainTrack]}</div>`
+      : '';
+
     if (!v || v.passed) {
-      verifBox.innerHTML = `<span class="verification-badge passed"><i class="fa-solid fa-shield-check"></i> Source-Verified — All skills &amp; metrics trace to cv_source.json</span>`;
+      verifBox.innerHTML = `${trackBadge}<span class="verification-badge passed"><i class="fa-solid fa-shield-check"></i> Source-Verified — All skills &amp; metrics trace to cv_source.json</span>`;
     } else {
       const issues = [];
       if (v.flaggedSkills && v.flaggedSkills.length > 0) {
@@ -481,7 +519,7 @@ function renderMatchAnalytics() {
       if (v.flaggedMetrics && v.flaggedMetrics.length > 0) {
         issues.push(`Unverified numbers: ${v.flaggedMetrics.map(escapeHTML).join(', ')}`);
       }
-      verifBox.innerHTML = `<div class="verification-badge flagged"><i class="fa-solid fa-triangle-exclamation"></i> Verification Warning: ${issues.join(' | ')}</div>`;
+      verifBox.innerHTML = `${trackBadge}<div class="verification-badge flagged"><i class="fa-solid fa-triangle-exclamation"></i> Verification Warning: ${issues.join(' | ')}</div>`;
     }
   }
 
@@ -582,6 +620,8 @@ async function handleGenerate(e) {
           cvContext = JSON.stringify({
             skillGroups: sourceData.skillGroups,
             flipickAchievements: sourceData.experiences?.find(e => e.id === 'flipick')?.achievements || [],
+            inseeAchievements: sourceData.experiences?.find(e => e.id === 'insee')?.achievements || [],
+            salesforceSelfLearning: sourceData.salesforceSelfLearning,
             projects: sourceData.projects,
             certificationsAndLearning: sourceData.certificationsAndLearning
           }, null, 2);
@@ -599,8 +639,11 @@ STRICT REWORD & REORDER ONLY RULES:
 1. SOURCE-ONLY: ONLY reword and reorder skills, achievements, projects, and metrics from VERIFIED SOURCE DATA below.
 2. ZERO NEW SKILLS/TOOLS/METRICS: NEVER add skills, tools, domains, or numbers that are NOT in VERIFIED SOURCE DATA.
 3. NO PLACEHOLDERS OR VAGUE PHRASING: NEVER use "Primary Domain", "Growing Into", "Studying domain-specific practices", or "Contributed to".
-4. TITLE GUARDRAIL: Never use "Senior" or "Lead" in targetTitle. Start with FULLSTACK AI ENGINEER, PYTHON ENGINEER, FULLSTACK ENGINEER, or AI BUILDER + subtitle from his verified stack.
-5. TARGET 1 PAGE: 2-3 line summary, 3-5 concise Flipick bullets, 2-3 closest projects.
+4. TITLE GUARDRAIL: Never use "Senior" or "Lead" in targetTitle. Choose authentically based on JD track:
+   - AI Engineering: FULLSTACK AI ENGINEER, PYTHON ENGINEER, FULLSTACK ENGINEER, or AI BUILDER + verified stack.
+   - Logistics Management: LOGISTICS & OPERATIONS SPECIALIST or SUPPLY CHAIN & SAP OPERATIONS ANALYST + verified skills.
+   - Salesforce (Self-Learned Trailhead Ranger only — NEVER paid Salesforce employment): SALESFORCE PLATFORM BUILDER (TRAILHEAD RANGER) or CRM & AUTOMATION SPECIALIST.
+5. TARGET 1 PAGE: 2-3 line summary, 3-5 concise Flipick bullets (or 3-4 INSEE bullets for Logistics JDs), 2-3 closest projects.
 
 TARGET ROLE TO APPLY FOR: ${targetRoleName}
 TARGET COMPANY: ${targetCompanyName}
@@ -620,7 +663,10 @@ Return ONLY valid JSON matching this structure:
     { "category": "Skill group category from source ordered by JD relevance (LLMs & RAG, Backend & APIs, Cloud & Deployment, Frontend & Media, Enterprise & Tools)", "skills": "Comma-separated verified skills from that group with JD terms first" }
   ],
   "tailoredFlipickExperience": [
-    "3-5 concise 1-line bullets reworded/reordered ONLY from flipickAchievements"
+    "2-5 concise 1-line bullets reworded/reordered ONLY from flipickAchievements"
+  ],
+  "tailoredInseeExperience": [
+    "1 bullet for AI/Salesforce JDs, or 3-4 bullets for Logistics JDs from inseeAchievements"
   ],
   "tailoredProjects": [
     { "name": "Project name from source", "subtitle": "Stack from source", "bullets": ["1 crisp outcome bullet"] }

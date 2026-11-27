@@ -51,15 +51,46 @@ function scoreItemAgainstJD(item, queryLower) {
   return score;
 }
 
+function detectPrimaryDomain(query) {
+  const q = query.toLowerCase();
+  const scores = {
+    ai_engineering: 0,
+    logistics_management: 0,
+    salesforce: 0
+  };
+
+  const aiTerms = ['ai', 'llm', 'rag', 'genai', 'openai', 'claude', 'gemini', 'python', 'flask', 'langchain', 'vector', 'embedding', 'chatbot', 'fullstack', 'full stack', 'full-stack', 'backend', 'api'];
+  const logisticsTerms = ['logistics', 'supply chain', 'transport', 'fleet', 'sap', 'erp', 'dispatch', 'warehouse', 'procurement', 'shipping', 'freight', 'delivery', 'operations', 'inventory'];
+  const salesforceTerms = ['salesforce', 'trailhead', 'apex', 'lwc', 'lightning', 'superbadge', 'crm', 'sales cloud', 'service cloud', 'salesforce flow', 'soql'];
+
+  for (const t of aiTerms) if (q.includes(t)) scores.ai_engineering += 1;
+  for (const t of logisticsTerms) if (q.includes(t)) scores.logistics_management += 2;
+  for (const t of salesforceTerms) if (q.includes(t)) scores.salesforce += 3;
+
+  if (scores.salesforce >= scores.ai_engineering && scores.salesforce >= scores.logistics_management && scores.salesforce >= 3) {
+    return 'salesforce';
+  }
+  if (scores.logistics_management > scores.ai_engineering && scores.logistics_management >= 2) {
+    return 'logistics_management';
+  }
+  return 'ai_engineering';
+}
+
 function retrieveStructuredContext(sourceData, query) {
   const queryLower = query.toLowerCase();
+  const primaryDomain = detectPrimaryDomain(query);
 
   const rankedSkillGroups = [...(sourceData.skillGroups || [])]
     .map(g => ({ ...g, _score: scoreItemAgainstJD(g, queryLower) }))
     .sort((a, b) => b._score - a._score);
 
   const flipick = (sourceData.experiences || []).find(e => e.id === 'flipick');
-  const rankedAchievements = [...(flipick?.achievements || [])]
+  const rankedFlipick = [...(flipick?.achievements || [])]
+    .map(a => ({ ...a, _score: scoreItemAgainstJD(a, queryLower) }))
+    .sort((a, b) => b._score - a._score);
+
+  const insee = (sourceData.experiences || []).find(e => e.id === 'insee');
+  const rankedInsee = [...(insee?.achievements || [])]
     .map(a => ({ ...a, _score: scoreItemAgainstJD(a, queryLower) }))
     .sort((a, b) => b._score - a._score);
 
@@ -68,8 +99,10 @@ function retrieveStructuredContext(sourceData, query) {
     .sort((a, b) => b._score - a._score);
 
   return {
+    primaryDomain,
     rankedSkillGroups,
-    rankedAchievements,
+    rankedAchievements: rankedFlipick,
+    rankedInsee,
     rankedProjects
   };
 }
@@ -93,8 +126,15 @@ function verifyGeneratedCV(parsedResult, sourceData) {
       }
     }
   }
-  // Safe canonical aliases directly backed by source skills
-  ['openai', 'claude', 'gemini', 'llm', 'llms', 'rag', 'api', 'apis', 'rest', 'json', 'xml', 'pdf', 'pptx', 'scorm', 'lms', 'aws', 'ec2', 'linux', 'ubuntu', 'windows', 'gunicorn', 'nginx', 'git', 'python', 'flask', 'javascript', 'fabric.js', 'three.js', 'html', 'css', 'veo', 'kling', 'elevenlabs', 'tts', 'd-id', 'wordpress', 'firebase', 'sap', 'erp', 'salesforce', 'flow', 'mfa', 'sso', 'mailchimp', 'embeddings', 'vector', 'chunking', 'prompting'].forEach(a => sourceSkillTokens.add(a));
+  // Safe canonical aliases directly backed by source skills across AI, Logistics, and Salesforce
+  [
+    'openai', 'claude', 'gemini', 'llm', 'llms', 'rag', 'api', 'apis', 'rest', 'json', 'xml', 'pdf', 'pptx', 'scorm', 'lms',
+    'aws', 'ec2', 'linux', 'ubuntu', 'windows', 'gunicorn', 'nginx', 'git', 'python', 'flask', 'javascript', 'fabric.js',
+    'three.js', 'html', 'css', 'veo', 'kling', 'elevenlabs', 'tts', 'd-id', 'wordpress', 'firebase', 'mailchimp',
+    'embeddings', 'vector', 'chunking', 'prompting', 'sap', 'erp', 'logistics', 'supply', 'chain', 'fleet', 'transport',
+    'dispatch', 'order', 'processing', 'vendor', 'shift', 'safety', 'sales', 'salesforce', 'flow', 'approval', 'mfa', 'sso',
+    'reports', 'dashboards', 'apex', 'lwc', 'trailhead', 'superbadges', 'crm', 'email', 'workflows', 'objects'
+  ].forEach(a => sourceSkillTokens.add(a));
 
   // Verify coreSkills entries trace back to source
   for (const row of (parsedResult.coreSkills || [])) {
@@ -114,6 +154,7 @@ function verifyGeneratedCV(parsedResult, sourceData) {
   const textBlocks = [
     parsedResult.summary || '',
     ...(parsedResult.tailoredFlipickExperience || []),
+    ...(parsedResult.tailoredInseeExperience || []),
     ...(parsedResult.tailoredProjects || []).flatMap(p => p.bullets || [])
   ];
 
@@ -175,24 +216,44 @@ export default async function handler(req, res) {
     const targetRoleName = (jobTitle || '').trim() || 'Software Engineer';
     const targetCompanyName = (companyName || '').trim() || 'Target Company';
 
+    const domainGuidance = {
+      ai_engineering: `DETECTED DOMAIN TRACK: AI ENGINEERING
+- targetTitle: Start with "FULLSTACK AI ENGINEER", "PYTHON ENGINEER", "FULLSTACK ENGINEER", or "AI BUILDER" + verified AI/Python stack subtitle (e.g. "FULLSTACK AI ENGINEER | RAG & LLM INTEGRATION").
+- Flipick (Apr 2023 – Aug 2026): 4-5 crisp bullets ranked by JD relevance.
+- INSEE Cement (Apr 2016 – Aug 2019): 1 concise bullet.`,
+      logistics_management: `DETECTED DOMAIN TRACK: LOGISTICS MANAGEMENT & OPERATIONS
+- targetTitle: Start with "LOGISTICS & OPERATIONS SPECIALIST", "SUPPLY CHAIN & SAP OPERATIONS ANALYST", or "OPERATIONS & TECH SYSTEMS COORDINATOR" + verified skills (e.g. "LOGISTICS & OPERATIONS SPECIALIST | SAP ERP, FLEET & WORKFLOW AUTOMATION"). Never Senior/Lead.
+- Highlight his BSc in Transport & Logistics Management + 3.5 years at INSEE Cement (100+ trucks/bowsers, 8-10 transport providers, SAP ERP) + Python/automation skills.
+- INSEE Cement (Apr 2016 – Aug 2019): Expand to 3-4 concise bullets from INSEE ACHIEVEMENTS below.
+- Flipick (Apr 2023 – Aug 2026): Keep to 2-3 concise bullets emphasizing data pipelines, workflow automation, and REST APIs.`,
+      salesforce: `DETECTED DOMAIN TRACK: SALESFORCE (SELF-LEARNED TRAILHEAD RANGER)
+- CRITICAL HONESTY RULE: Salesforce Trailhead Ranger (10 Superbadges) is self-directed platform learning, NEVER paid Salesforce employment. Do NOT claim paid Salesforce developer/admin work at Flipick or INSEE.
+- targetTitle: Use an honest title such as "SALESFORCE PLATFORM BUILDER (TRAILHEAD RANGER) | FLOW, AUTOMATION & REST APIS" or "CRM & AUTOMATION SPECIALIST | SALESFORCE FLOW, PYTHON & APIS".
+- Core Skills: Put "Salesforce & Enterprise Tools" FIRST, followed by "Backend & APIs" (REST APIs, JSON, XML, Mailchimp Integration).
+- Certifications & Learning: Include the Salesforce Trailhead Ranger highlights (Flow, Approval Processes, MFA/SSO, Reports & Dashboards, ongoing Apex/LWC self-study).
+- Flipick: 3-4 concise bullets highlighting REST APIs, JSON/XML, Mailchimp/third-party integrations, and automation.`
+    }[retrieved.primaryDomain];
+
     const systemPrompt = `You are an ATS Resume Architect tailoring Thananjayan Aruljothy's 1-page CV for a specific Job Description (JD).
 
 === STRICT REWORD & REORDER ONLY RULES (NEVER INVENT ANYTHING) ===
 1. SOURCE-ONLY CONSTRAINT: You MUST ONLY reword and reorder achievements, skills, projects, and metrics from the VERIFIED SOURCE DATA provided below.
 2. ZERO NEW SKILLS/TOOLS/METRICS: Do NOT add any skill, framework, domain, or number/percentage that is NOT explicitly present in the VERIFIED SOURCE DATA.
    - If the JD asks for skills he does not have (e.g. Kubernetes, AWS Lambda, Java, C#, Docker, maritime software, offline sync), DO NOT include them anywhere in the CV.
-   - Do NOT invent percentages or fake metrics (never write "30% faster" or "10,000 users"). Only use verified numbers from the source (e.g. 3+ years, 3 production LLM providers, 4 production AI applications, 8s video clips, 100+ trucks/bowsers, 10 Superbadges).
+   - Do NOT invent percentages or fake metrics (never write "30% faster" or "10,000 users"). Only use verified numbers from the source (e.g. 3+ years, 3.5 years, 3 production LLM providers, 4 production AI applications, 8s video clips, 100+ trucks/bowsers, 8–10 transport providers, 1 shift assistant, 10 Superbadges).
 3. NO PLACEHOLDER OR RECRUITER-NOTE LABELS:
    - NEVER use template labels like "Primary Domain (e.g. ...)", "Growing Into / Domain Alignment", or notes like "Studying domain-specific practices relevant to JD".
 4. NO VAGUE PHRASING:
-   - NEVER write "Contributed to". State the exact work built from the source (e.g. "Built the RAG pipeline...", "Engineered multi-service AI video workflows...").
+   - NEVER write "Contributed to". State the exact work built from the source.
 5. TITLE GUARDRAIL:
    - Never label Thananjayan as "Senior Software Engineer" (SSE) or "Lead" in targetTitle.
-   - targetTitle must start with "FULLSTACK AI ENGINEER", "PYTHON ENGINEER", "FULLSTACK ENGINEER", or "AI BUILDER", followed by a subtitle from his VERIFIED stack matching the JD (e.g. "FULLSTACK AI ENGINEER | RAG & LLM INTEGRATION").
 6. TARGET 1 PAGE:
    - Keep summary to 2–3 crisp lines.
-   - Keep Flipick to 3–5 concise, 1-line-where-possible bullets ranked by JD relevance.
-   - Select the 2–3 projects closest to the JD, each with stack and 1 crisp outcome bullet.`;
+   - Keep bullets 1 line where possible.
+   - Select the 2–3 projects closest to the JD, each with stack and 1 crisp outcome bullet.
+
+=== DOMAIN TRACK STRATEGY ===
+${domainGuidance}`;
 
     const userPrompt = `TARGET ROLE TO APPLY FOR: ${targetRoleName}
 TARGET COMPANY: ${targetCompanyName}
@@ -207,6 +268,12 @@ ${JSON.stringify(retrieved.rankedSkillGroups.map(g => ({ category: g.category, s
 FLIPICK ACHIEVEMENTS (Apr 2023 – Aug 2026, ranked by JD relevance):
 ${JSON.stringify(retrieved.rankedAchievements.map(a => ({ id: a.id, text: a.text, skills: a.skills, metrics: a.metrics })), null, 2)}
 
+INSEE CEMENT ACHIEVEMENTS (Apr 2016 – Aug 2019, ranked by JD relevance):
+${JSON.stringify(retrieved.rankedInsee.map(a => ({ id: a.id, text: a.text, skills: a.skills, metrics: a.metrics })), null, 2)}
+
+SALESFORCE SELF-LEARNING (Trailhead Ranger — Self-Directed Only):
+${JSON.stringify(sourceData.salesforceSelfLearning, null, 2)}
+
 PROJECTS (ranked by JD relevance):
 ${JSON.stringify(retrieved.rankedProjects.map(p => ({ name: p.name, subtitle: p.subtitle, outcome: p.outcome, metrics: p.metrics })), null, 2)}
 
@@ -215,14 +282,18 @@ ${JSON.stringify(sourceData.certificationsAndLearning)}
 
 Return ONLY valid JSON with these exact keys:
 {
-  "targetTitle": "Title matched to JD using ONLY verified skills (e.g. 'FULLSTACK AI ENGINEER | RAG & LLM INTEGRATION'). Never Senior/Lead.",
+  "domainTrack": "${retrieved.primaryDomain}",
+  "targetTitle": "Title matched to JD and domain track using ONLY verified skills. Never Senior/Lead.",
   "targetCountry": "Country of job location from JD (e.g. 'Norway', 'Singapore'), or '' if Remote/unspecified.",
-  "summary": "2-3 lines ONLY: years of experience (3+ years), the 2-3 matched JD keywords from his verified stack, and at least one verified numeric proof point (e.g. 4 production AI applications, 3 production LLM providers).",
+  "summary": "2-3 lines ONLY: years of experience (3+ years AI/software or 3.5 years logistics as relevant), the 2-3 matched JD keywords from his verified stack, and at least one verified numeric proof point.",
   "coreSkills": [
-    { "category": "Exact category from SKILL GROUPS ordered by JD relevance (e.g. LLMs & RAG, Backend & APIs, Cloud & Deployment, Frontend & Media, Enterprise & Tools)", "skills": "Comma-separated verified skills from that group, ordered with JD terms first" }
+    { "category": "Exact category from SKILL GROUPS ordered by JD relevance", "skills": "Comma-separated verified skills from that group, ordered with JD terms first" }
   ],
   "tailoredFlipickExperience": [
-    "3-5 concise 1-line bullets reworded/reordered ONLY from FLIPICK ACHIEVEMENTS above, keeping verified metrics intact."
+    "2-5 concise 1-line bullets reworded/reordered ONLY from FLIPICK ACHIEVEMENTS above."
+  ],
+  "tailoredInseeExperience": [
+    "1 bullet for AI/Salesforce JDs, or 3-4 bullets for Logistics JDs, reworded/reordered ONLY from INSEE CEMENT ACHIEVEMENTS above."
   ],
   "tailoredProjects": [
     {
@@ -232,7 +303,7 @@ Return ONLY valid JSON with these exact keys:
     }
   ],
   "certificationsAndLearning": [
-    "Keep exact concrete items from CERTIFICATIONS & LEARNING"
+    "Concrete items from CERTIFICATIONS & LEARNING (or expanded with SALESFORCE SELF-LEARNING highlights for Salesforce JDs)"
   ],
   "coverLetter": {
     "salutation": "Dear Hiring Team,",
