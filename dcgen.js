@@ -660,16 +660,22 @@ Return ONLY valid JSON matching this structure:
   "targetCountry": "Country of job location from JD (e.g. 'Norway', 'Singapore'), or '' if Remote/unspecified.",
   "summary": "2-3 lines: years of experience (3+ years), 2-3 matched JD keywords, and at least one verified numeric proof point (e.g. 4 production AI applications, 3 LLM providers).",
   "coreSkills": [
-    { "category": "Skill group category from source ordered by JD relevance (LLMs & RAG, Backend & APIs, Cloud & Deployment, Frontend & Media, Enterprise & Tools)", "skills": "Comma-separated verified skills from that group with JD terms first" }
+    { "category": "1st most relevant skill group from source", "skills": "Comma-separated verified skills with JD terms first" },
+    { "category": "2nd most relevant skill group from source", "skills": "Comma-separated verified skills" },
+    { "category": "3rd most relevant skill group from source", "skills": "Comma-separated verified skills" },
+    { "category": "4th most relevant skill group from source", "skills": "Comma-separated verified skills" },
+    { "category": "5th most relevant skill group from source", "skills": "Comma-separated verified skills" }
   ],
   "tailoredFlipickExperience": [
-    "2-5 concise 1-line bullets reworded/reordered ONLY from flipickAchievements"
+    "4-5 concise 1-line bullets reworded/reordered ONLY from flipickAchievements (2-3 bullets for Logistics track)"
   ],
   "tailoredInseeExperience": [
     "1 bullet for AI/Salesforce JDs, or 3-4 bullets for Logistics JDs from inseeAchievements"
   ],
   "tailoredProjects": [
-    { "name": "Project name from source", "subtitle": "Stack from source", "bullets": ["1 crisp outcome bullet"] }
+    { "name": "1st closest project from source", "subtitle": "Stack from source", "bullets": ["1 crisp outcome bullet"] },
+    { "name": "2nd closest project from source", "subtitle": "Stack from source", "bullets": ["1 crisp outcome bullet"] },
+    { "name": "3rd closest project from source", "subtitle": "Stack from source", "bullets": ["1 crisp outcome bullet"] }
   ],
   "certificationsAndLearning": [
     "Exact concrete items from certificationsAndLearning in source"
@@ -717,7 +723,28 @@ Return ONLY valid JSON matching this structure:
       }
 
       const openAiData = await openAiRes.json();
-      resData = { data: JSON.parse(openAiData.choices[0].message.content) };
+      const parsed = JSON.parse(openAiData.choices[0].message.content);
+      if (sourceData) {
+        if (!Array.isArray(parsed.coreSkills)) parsed.coreSkills = [];
+        const cats = new Set(parsed.coreSkills.map(s => String(s.category || '').toLowerCase()));
+        for (const grp of (sourceData.skillGroups || [])) {
+          if (parsed.coreSkills.length >= 5) break;
+          if (!cats.has(grp.category.toLowerCase())) {
+            parsed.coreSkills.push({ category: grp.category, skills: grp.skills.join(', ') });
+            cats.add(grp.category.toLowerCase());
+          }
+        }
+        if (!Array.isArray(parsed.tailoredProjects)) parsed.tailoredProjects = [];
+        const projs = new Set(parsed.tailoredProjects.map(p => String(p.name || '').toLowerCase()));
+        for (const p of (sourceData.projects || [])) {
+          if (parsed.tailoredProjects.length >= 3) break;
+          if (!projs.has(p.name.toLowerCase())) {
+            parsed.tailoredProjects.push({ name: p.name, subtitle: p.subtitle, bullets: [p.outcome] });
+            projs.add(p.name.toLowerCase());
+          }
+        }
+      }
+      resData = { data: parsed };
     }
 
     if (!resData || !resData.data) {

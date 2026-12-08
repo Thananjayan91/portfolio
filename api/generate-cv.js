@@ -287,17 +287,31 @@ Return ONLY valid JSON with these exact keys:
   "targetCountry": "Country of job location from JD (e.g. 'Norway', 'Singapore'), or '' if Remote/unspecified.",
   "summary": "2-3 lines ONLY: years of experience (3+ years AI/software or 3.5 years logistics as relevant), the 2-3 matched JD keywords from his verified stack, and at least one verified numeric proof point.",
   "coreSkills": [
-    { "category": "Exact category from SKILL GROUPS ordered by JD relevance", "skills": "Comma-separated verified skills from that group, ordered with JD terms first" }
+    { "category": "1st most relevant category from SKILL GROUPS", "skills": "Comma-separated verified skills from that group, JD terms first" },
+    { "category": "2nd most relevant category from SKILL GROUPS", "skills": "Comma-separated verified skills" },
+    { "category": "3rd most relevant category from SKILL GROUPS", "skills": "Comma-separated verified skills" },
+    { "category": "4th most relevant category from SKILL GROUPS", "skills": "Comma-separated verified skills" },
+    { "category": "5th most relevant category from SKILL GROUPS", "skills": "Comma-separated verified skills" }
   ],
   "tailoredFlipickExperience": [
-    "2-5 concise 1-line bullets reworded/reordered ONLY from FLIPICK ACHIEVEMENTS above."
+    "4-5 concise bullets reworded/reordered ONLY from FLIPICK ACHIEVEMENTS above (2-3 bullets if Logistics track)."
   ],
   "tailoredInseeExperience": [
     "1 bullet for AI/Salesforce JDs, or 3-4 bullets for Logistics JDs, reworded/reordered ONLY from INSEE CEMENT ACHIEVEMENTS above."
   ],
   "tailoredProjects": [
     {
-      "name": "Project name from PROJECTS",
+      "name": "1st closest project name from PROJECTS",
+      "subtitle": "Stack from PROJECTS",
+      "bullets": ["1 crisp outcome bullet reworded from project outcome"]
+    },
+    {
+      "name": "2nd closest project name from PROJECTS",
+      "subtitle": "Stack from PROJECTS",
+      "bullets": ["1 crisp outcome bullet reworded from project outcome"]
+    },
+    {
+      "name": "3rd closest project name from PROJECTS",
       "subtitle": "Stack from PROJECTS",
       "bullets": ["1 crisp outcome bullet reworded from project outcome"]
     }
@@ -361,6 +375,59 @@ Return ONLY valid JSON with these exact keys:
         error: 'Failed to parse JSON response from LLM',
         raw: rawContent
       });
+    }
+
+    // Deterministic backfill so CV never looks sparse (ensures 5 skill lines, 3 projects, and full role bullets)
+    if (!Array.isArray(parsedResult.coreSkills)) parsedResult.coreSkills = [];
+    const existingCats = new Set(parsedResult.coreSkills.map(s => String(s.category || '').toLowerCase()));
+    for (const grp of retrieved.rankedSkillGroups) {
+      if (parsedResult.coreSkills.length >= 5) break;
+      if (!existingCats.has(grp.category.toLowerCase())) {
+        parsedResult.coreSkills.push({
+          category: grp.category,
+          skills: grp.skills.join(', ')
+        });
+        existingCats.add(grp.category.toLowerCase());
+      }
+    }
+
+    if (!Array.isArray(parsedResult.tailoredProjects)) parsedResult.tailoredProjects = [];
+    const existingProjs = new Set(parsedResult.tailoredProjects.map(p => String(p.name || '').toLowerCase()));
+    for (const proj of retrieved.rankedProjects) {
+      if (parsedResult.tailoredProjects.length >= 3) break;
+      if (!existingProjs.has(proj.name.toLowerCase())) {
+        parsedResult.tailoredProjects.push({
+          name: proj.name,
+          subtitle: proj.subtitle,
+          bullets: [proj.outcome]
+        });
+        existingProjs.add(proj.name.toLowerCase());
+      }
+    }
+
+    if (!Array.isArray(parsedResult.tailoredFlipickExperience)) parsedResult.tailoredFlipickExperience = [];
+    const minFlipick = retrieved.primaryDomain === 'logistics_management' ? 2 : 4;
+    if (parsedResult.tailoredFlipickExperience.length < minFlipick) {
+      const existingText = parsedResult.tailoredFlipickExperience.join(' ').toLowerCase();
+      for (const ach of retrieved.rankedAchievements) {
+        if (parsedResult.tailoredFlipickExperience.length >= minFlipick) break;
+        if (!existingText.includes(ach.text.slice(0, 28).toLowerCase())) {
+          parsedResult.tailoredFlipickExperience.push(ach.text);
+        }
+      }
+    }
+
+    if (retrieved.primaryDomain === 'logistics_management') {
+      if (!Array.isArray(parsedResult.tailoredInseeExperience)) parsedResult.tailoredInseeExperience = [];
+      if (parsedResult.tailoredInseeExperience.length < 3) {
+        const existingInsee = parsedResult.tailoredInseeExperience.join(' ').toLowerCase();
+        for (const ach of retrieved.rankedInsee) {
+          if (parsedResult.tailoredInseeExperience.length >= 3) break;
+          if (!existingInsee.includes(ach.text.slice(0, 28).toLowerCase())) {
+            parsedResult.tailoredInseeExperience.push(ach.text);
+          }
+        }
+      }
     }
 
     // Run deterministic source-traceability verification
